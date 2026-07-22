@@ -54,21 +54,24 @@ stages:
           - script: echo "সব component থেকে artifact তৈরি হচ্ছে..."
             displayName: "Package"
 
-  # 4) Deploy - Produce artifacts শেষ হলে তারপর রান হবে
+  # 4) Deploy - Produce artifacts শেষ হলে এটাও একটা fan-out branch
   - stage: DeployApplication
     displayName: "Deploy application"
-    dependsOn: ProduceArtifacts
+    dependsOn: ProduceArtifacts # <-- আগে ছিল ProduceArtifacts, এটা ঠিকই ছিল
     jobs:
       - job: deployJob
         steps:
           - script: echo "Application deploy হচ্ছে..."
             displayName: "Deploy"
 
-  # 5) Rollback - শুধু তখনই রান হবে যখন Deploy fail করবে, নাহলে Skipped দেখাবে (ছবির মতো)
+  # 5) Rollback - এখন ProduceArtifacts থেকেই dependsOn (Deploy থেকে না),
+  #    কিন্তু condition-এ specifically DeployApplication এর failure চেক করছে
   - stage: RollingBack
     displayName: "Rolling back"
-    dependsOn: DeployApplication
-    condition: failed()
+    dependsOn:
+      - ProduceArtifacts
+      - DeployApplication
+    condition: failed('DeployApplication')
     jobs:
       - job: rollbackJob
         steps:
