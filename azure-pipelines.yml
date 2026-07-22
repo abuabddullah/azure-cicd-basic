@@ -54,18 +54,19 @@ stages:
           - script: echo "সব component থেকে artifact তৈরি হচ্ছে..."
             displayName: "Package"
 
-  # 4) Deploy - Produce artifacts শেষ হলে এটাও একটা fan-out branch
+  # 4) Deploy - Produce artifacts এর উপর dependsOn
   - stage: DeployApplication
     displayName: "Deploy application"
-    dependsOn: ProduceArtifacts # <-- আগে ছিল ProduceArtifacts, এটা ঠিকই ছিল
+    dependsOn: ProduceArtifacts
     jobs:
       - job: deployJob
         steps:
           - script: echo "Application deploy হচ্ছে..."
             displayName: "Deploy"
 
-  # 5) Rollback - এখন ProduceArtifacts থেকেই dependsOn (Deploy থেকে না),
-  #    কিন্তু condition-এ specifically DeployApplication এর failure চেক করছে
+  # 5) Rollback - ProduceArtifacts + DeployApplication দুটোর উপরই dependsOn,
+  #    যাতে graph-এ Deploy application এর পাশে (sibling branch) দেখায়,
+  #    কিন্তু আসলে ট্রিগার হবে শুধু DeployApplication fail করলে
   - stage: RollingBack
     displayName: "Rolling back"
     dependsOn:
