@@ -71,7 +71,7 @@ stages:
     displayName: "Rolling back"
     dependsOn:
       - ProduceArtifacts
-      - DeployApplication
+      # - DeployApplication
     condition: failed('DeployApplication')
     jobs:
       - job: rollbackJob
