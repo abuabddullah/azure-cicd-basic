@@ -1,0 +1,13 @@
+name: Workflow1
+on:
+  push:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Print Greeting
+        run: echo "Welcome To CICD World"
+      - name: Print Ending Message
+        run: echo "CICD Is Good! GoodBye"

@@ -1,80 +1,13 @@
 trigger:
   - main
 pool:
-  vmImage: "ubuntu-latest"
-
+  vmImage: macos-latest
 stages:
-  # 1) শুরুর স্টেজ - কোনো dependsOn নেই, তাই pipeline শুরু হলেই প্রথমে এটা রান হয়
-  - stage: StartingPoint
-    displayName: "Starting point"
+  - stage: Build
     jobs:
-      - job: init
+      - job: BuildJob
         steps:
-          - script: echo "Pipeline শুরু হলো..."
-            displayName: "Init"
-
-  # 2) তিনটা component - তিনটাই StartingPoint-এর উপর dependsOn, তাই একসাথে/parallel-এ রান হবে (fan-out)
-  - stage: StageComponentA
-    displayName: "Stage Component A"
-    dependsOn: StartingPoint
-    jobs:
-      - job: buildA
-        steps:
-          - script: echo "Component A build হচ্ছে..."
-            displayName: "Build A"
-
-  - stage: StageComponentB
-    displayName: "Stage Component B"
-    dependsOn: StartingPoint
-    jobs:
-      - job: buildB
-        steps:
-          - script: echo "Component B build হচ্ছে..."
-            displayName: "Build B"
-
-  - stage: StageComponentC
-    displayName: "Stage Component C"
-    dependsOn: StartingPoint
-    jobs:
-      - job: buildC
-        steps:
-          - script: echo "Component C build হচ্ছে..."
-            displayName: "Build C"
-
-  # 3) Produce artifacts - A, B, C তিনটার উপরই dependsOn (fan-in), তিনটা শেষ না হলে শুরু হবে না
-  - stage: ProduceArtifacts
-    displayName: "Produce artifacts"
-    dependsOn:
-      - StageComponentA
-      - StageComponentB
-      - StageComponentC
-    jobs:
-      - job: packageJob
-        steps:
-          - script: echo "সব component থেকে artifact তৈরি হচ্ছে..."
-            displayName: "Package"
-
-  # 4) Deploy - Produce artifacts এর উপর dependsOn
-  - stage: DeployApplication
-    displayName: "Deploy application"
-    dependsOn: ProduceArtifacts
-    jobs:
-      - job: deployJob
-        steps:
-          - script: echo "Application deploy হচ্ছে..."
-            displayName: "Deploy"
-
-  # 5) Rollback - ProduceArtifacts + DeployApplication দুটোর উপরই dependsOn,
-  #    যাতে graph-এ Deploy application এর পাশে (sibling branch) দেখায়,
-  #    কিন্তু আসলে ট্রিগার হবে শুধু DeployApplication fail করলে
-  - stage: RollingBack
-    displayName: "Rolling back"
-    dependsOn:
-      - ProduceArtifacts
-      # - DeployApplication
-    condition: failed('DeployApplication')
-    jobs:
-      - job: rollbackJob
-        steps:
-          - script: echo "Deploy fail করেছে, rollback করা হচ্ছে..."
-            displayName: "Rollback"
+          - script: echo "Welcome To CICD World"
+            displayName: Print Greeting
+          - script: echo "CICD Is Good! GoodBye"
+            displayName: Print Ending Message
