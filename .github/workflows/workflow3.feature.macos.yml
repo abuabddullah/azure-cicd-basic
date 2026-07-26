@@ -1,0 +1,13 @@
+name: Workflow3
+on:
+  push:
+    branches:
+      - feature
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Print Greeting
+        run: echo "Welcome To CICD World"
+      - name: Print Ending Message
+        run: echo "CICD Is Good! GoodBye"
