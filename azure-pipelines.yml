@@ -4,19 +4,17 @@ pool:
   vmImage: "ubuntu-latest"
 
 stages:
-  - stage: StartingPoint
-    displayName: "Starting point"
+  - stage: ParallelJobs
+    displayName: "Parallel Jobs"
     jobs:
       - job: init
+        displayName: "Starting point"
         steps:
           - script: echo "Pipeline শুরু হলো..."
             displayName: "Init"
 
-  - stage: Second Job
-    displayName: "Second Job"
-    dependsOn: []
-    jobs:
       - job: second
+        displayName: "Second Job"
         steps:
           - script: echo "Second Job শুরু হলো..."
             displayName: "Second Job"
