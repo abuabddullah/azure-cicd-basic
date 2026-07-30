@@ -15,7 +15,7 @@ stages:
   - stage: Second Job
     displayName: "Second Job"
     jobs:
-      - job: init
+      - job: second
         steps:
           - script: echo "Second Job শুরু হলো..."
             displayName: "Second Job"
