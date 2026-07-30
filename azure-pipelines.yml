@@ -21,11 +21,11 @@ stages:
           - script: echo "Second Job শুরু হলো..."
             displayName: "Second Job"
 
-  - stage: SecondJob.2
-    displayName: "Second Job.2"
+  - stage: ThirdJob
+    displayName: "Third Job"
     dependsOn: StartingPoint
     jobs:
-      - job: second2
+      - job: third
         steps:
-          - script: echo "Second Job.2 শুরু হলো..."
-            displayName: "Second Job.2"
+          - script: echo "Third Job শুরু হলো..."
+            displayName: "Third Job"
