@@ -11,3 +11,11 @@ stages:
         steps:
           - script: echo "Pipeline শুরু হলো..."
             displayName: "Init"
+
+  - stage: Second Job
+    displayName: "Second Job"
+    jobs:
+      - job: init
+        steps:
+          - script: echo "Second Job শুরু হলো..."
+            displayName: "Second Job"
