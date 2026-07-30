@@ -21,3 +21,23 @@ stages:
         steps:
           - script: echo "engine is building"
             displayName: Engine Build
+
+  - stage: devdeploytenant1
+    displayName: Deploy to dev (tenant 1)
+    dependsOn:
+      - build
+    jobs:
+      - job: deploy
+        steps:
+          - script: echo "dev tenant1 is deploying"
+            displayName: IB Planning Deployment
+
+  - stage: devdeploytenant2
+    displayName: Deploy to dev (tenant 2)
+    dependsOn:
+      - build
+    jobs:
+      - job: deploy
+        steps:
+          - script: echo "dev tenant2 is deploying"
+            displayName: IB Planning Deployment
