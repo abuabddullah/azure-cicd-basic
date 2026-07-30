@@ -41,3 +41,33 @@ stages:
         steps:
           - script: echo "dev tenant2 is deploying"
             displayName: IB Planning Deployment
+
+  - stage: qadeploytenant1
+    displayName: Deploy to QA (tenant 1)
+    dependsOn:
+      - devdeploytenant1
+    jobs:
+      - job: deploy
+        steps:
+          - script: echo "QA tenant1 is deploying"
+            displayName: IB Planning Deployment
+
+  - stage: qadeploytenant2
+    displayName: Deploy to QA (tenant 2)
+    dependsOn:
+      - devdeploytenant2
+    jobs:
+      - job: deploy
+        steps:
+          - script: echo "QA tenant1 is deploying"
+            displayName: IB Planning Deployment
+
+  - stage: prdeploytenant1
+    displayName: Deploy to Prod (tenant 1)
+    dependsOn:
+      - qadeploytenant1
+    jobs:
+      - job: deploy
+        steps:
+          - script: echo "Prod tenant1 is deploying"
+            displayName: IB Planning Deployment
