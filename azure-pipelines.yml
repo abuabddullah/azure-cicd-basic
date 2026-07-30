@@ -1,31 +1,23 @@
 trigger:
   - master
 pool:
-  vmImage: "ubuntu-latest"
+  vmImage: ubuntu-latest
 
 stages:
-  - stage: StartingPoint
-    displayName: "Starting point"
+  - stage: build
+    displayName: Build
     jobs:
-      - job: init
+      - job: uibuild
         steps:
-          - script: echo "Pipeline শুরু হলো..."
-            displayName: "Init"
+          - script: echo "ui is building"
+            displayName: UI Build
 
-  - stage: SecondJob
-    displayName: "Second Job"
-    dependsOn: StartingPoint
-    jobs:
-      - job: second
+      - job: backendbuild
         steps:
-          - script: echo "Second Job শুরু হলো..."
-            displayName: "Second Job"
+          - script: echo "backend is building"
+            displayName: Backend Build
 
-  - stage: ThirdJob
-    displayName: "Third Job"
-    dependsOn: StartingPoint
-    jobs:
-      - job: third
+      - job: enginebuild
         steps:
-          - script: echo "Third Job শুরু হলো..."
-            displayName: "Third Job"
+          - script: echo "engine is building"
+            displayName: Engine Build
