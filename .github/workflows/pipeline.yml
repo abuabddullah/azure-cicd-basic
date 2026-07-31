@@ -6,25 +6,69 @@ on:
       - master
 
 jobs:
-  init:
-    name: Starting point
+  uibuild:
+    name: UI Build
     runs-on: ubuntu-latest
     steps:
-      - name: Init
-        run: echo "Pipeline শুরু হলো..."
+      - name: UI Build
+        run: echo "ui is building"
 
-  second:
-    name: Second Job
-    needs: init
+  backendbuild:
+    name: Backend Build
     runs-on: ubuntu-latest
     steps:
-      - name: Second Job
-        run: echo "Second Job শুরু হলো..."
+      - name: Backend Build
+        run: echo "backend is building"
 
-  third:
-    name: Third Job
-    needs: init
+  enginebuild:
+    name: Engine Build
     runs-on: ubuntu-latest
     steps:
-      - name: Third Job
-        run: echo "Third Job শুরু হলো..."
+      - name: Engine Build
+        run: echo "engine is building"
+
+  devdeploytenant1:
+    name: Deploy to dev (tenant 1)
+    needs:
+      - uibuild
+      - backendbuild
+      - enginebuild
+    runs-on: ubuntu-latest
+    steps:
+      - name: IB Planning Deployment
+        run: echo "dev tenant1 is deploying"
+
+  devdeploytenant2:
+    name: Deploy to dev (tenant 2)
+    needs:
+      - uibuild
+      - backendbuild
+      - enginebuild
+    runs-on: ubuntu-latest
+    steps:
+      - name: IB Planning Deployment
+        run: echo "dev tenant2 is deploying"
+
+  qadeploytenant1:
+    name: Deploy to QA (tenant 1)
+    needs: devdeploytenant1
+    runs-on: ubuntu-latest
+    steps:
+      - name: IB Planning Deployment
+        run: echo "QA tenant1 is deploying"
+
+  qadeploytenant2:
+    name: Deploy to QA (tenant 2)
+    needs: devdeploytenant2
+    runs-on: ubuntu-latest
+    steps:
+      - name: IB Planning Deployment
+        run: echo "QA tenant1 is deploying"
+
+  prdeploytenant1:
+    name: Deploy to Prod (tenant 1)
+    needs: qadeploytenant1
+    runs-on: ubuntu-latest
+    steps:
+      - name: IB Planning Deployment
+        run: echo "Prod tenant1 is deploying"
