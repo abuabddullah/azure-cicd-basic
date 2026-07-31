@@ -1,0 +1,30 @@
+name: Pipeline
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  init:
+    name: Starting point
+    runs-on: ubuntu-latest
+    steps:
+      - name: Init
+        run: echo "Pipeline শুরু হলো..."
+
+  second:
+    name: Second Job
+    needs: init
+    runs-on: ubuntu-latest
+    steps:
+      - name: Second Job
+        run: echo "Second Job শুরু হলো..."
+
+  third:
+    name: Third Job
+    needs: init
+    runs-on: ubuntu-latest
+    steps:
+      - name: Third Job
+        run: echo "Third Job শুরু হলো..."
